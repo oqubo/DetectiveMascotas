@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Detective de mascotas</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #132d32; }
+    canvas { display: block; width: 100%; height: 100%; outline: none; }
+    #estado { position: absolute; inset: 0; display: grid; place-items: center; color: #fff4df; font: 600 18px system-ui; pointer-events: none; }
+    #estado[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="juego" tabindex="0" aria-label="Detective de mascotas"></canvas>
+  <div id="estado" role="status">Abriendo el expediente…</div>
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    const estado = document.getElementById("estado");
+    createUnityInstance(document.getElementById("juego"), {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, progreso => {
+      estado.textContent = "Abriendo el expediente… " + Math.round(progreso * 100) + "%";
+    }).then(() => {
+      estado.hidden = true;
+    }).catch(error => {
+      estado.textContent = "No se pudo abrir el juego.";
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
